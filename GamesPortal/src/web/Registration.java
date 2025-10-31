@@ -22,7 +22,7 @@ public class Registration extends HttpServlet {
 		String password2 = request.getParameter("password2");
 		
 		// sends outputs back as HTML
-		response.serContentType("text/html");
+		response.setContentType("text/html");
 		PrintWriter out = response.getWriter();
 		
 // 2.	Validate inputs 
@@ -32,4 +32,49 @@ public class Registration extends HttpServlet {
 		out.println("<p>All fields are required. <a href='register.html'> Go back </a></p>");
 		return;
 	}
+	
+	if(!password1.equals(password2)) {
+		out.println("<p>Passwords do not match. <a href='register.html'> Try again </a></p>");
+		return;
+	}
+// 3. Connect to MYSQL database
+	try {
+		Connection connection;
+		connection = DriverManager.getConnection(
+				"jdbc:mysql://localhost:3306/Web_Development?serverTimezone=UTC","root", "root");
+	
+// 4. 	Insert new player with 500 starting credits
+	PreparedStatement insertPlayer = connection.prepareStatement(
+			"INSERT INTO players (gamer_tag, password1, credits) VALUES (?, ? ,?)"
+			);
+	
+	insertPlayer.setString(1, gamerTag);
+	insertPlayer.setString(2, password1);
+	insertPlayer.setInt(3, 500);
+	
+	int rows = insertPlayer.executeUpdate();
+	insertPlayer.close();
+	
+// 5. Send back response to user
+	if(rows > 0) {
+		out.println("<h3>Registration Succesful!</h3>");
+		out.println("<p>Welcome, " + gamerTag + "!</p>");
+		out.println("<p>Registration credit rewarded.</p>");
+		out.println("<p>500 credits added to account.</p>");
+		out.println("<p><a href='login.html'> Login Now</a></p>");
+	}
+	else {
+		out.println("<p>Registration failed. Please try again.</p>");
+	}
+} catch(SQLException | ClassNotFoundException e) {
+	e.printStackTrace(out);
+} finally {
+	try {
+		if (insertPlayer != null) insertPlayer.close();
+		if(connection != null) connection.close();
+	} catch (SQLExceptioin e) {
+		e.printStackTrace(out);
+		}
+	}
+}
 }
