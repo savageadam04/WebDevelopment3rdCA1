@@ -26,7 +26,7 @@ public class Registration extends HttpServlet {
 		PrintWriter out = response.getWriter();
 		
 // 2.	Validate inputs 
-	if (gamerTag == null || password1 == null || password2 == null
+	if (gamerTag == null || password1 == null || password2 == null ||
 			// checks for spaces and blanks	
 			gamerTag.trim().isEmpty() || password1.trim().isEmpty() || password2.trim().isEmpty()) {
 		out.println("<p>All fields are required. <a href='register.html'> Go back </a></p>");
@@ -38,13 +38,16 @@ public class Registration extends HttpServlet {
 		return;
 	}
 // 3. Connect to MYSQL database
+	Connection connection = null;
+	PreparedStatement insertPlayer = null;
 	try {
-		Connection connection;
+        //  Load JDBC driver and connect
+        Class.forName("com.mysql.cj.jdbc.Driver");
 		connection = DriverManager.getConnection(
 				"jdbc:mysql://localhost:3306/Web_Development?serverTimezone=UTC","root", "root");
 	
 // 4. 	Insert new player with 500 starting credits
-	PreparedStatement insertPlayer = connection.prepareStatement(
+	insertPlayer = connection.prepareStatement(
 			"INSERT INTO players (gamer_tag, password1, credits) VALUES (?, ? ,?)"
 			);
 	
