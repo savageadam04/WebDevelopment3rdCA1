@@ -72,7 +72,7 @@ public class Registration extends HttpServlet {
 	try {
 		if (insertPlayer != null) insertPlayer.close();
 		if(connection != null) connection.close();
-	} catch (SQLExceptioin e) {
+	} catch (SQLException e) {
 		e.printStackTrace(out);
 		}
 	}
