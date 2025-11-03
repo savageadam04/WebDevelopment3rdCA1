@@ -24,7 +24,7 @@ public class Registration extends HttpServlet {
 		// sends outputs back as HTML
 		response.setContentType("text/html");
 		PrintWriter out = response.getWriter();
-		
+/**		
 // 2.	Validate inputs 
 	if (gamerTag == null || password1 == null || password2 == null ||
 			// checks for spaces and blanks	
@@ -37,6 +37,7 @@ public class Registration extends HttpServlet {
 		out.println("<p>Passwords do not match. <a href='register.html'> Try again </a></p>");
 		return;
 	}
+	*/
 // 3. Connect to MYSQL database
 	Connection connection = null;
 	PreparedStatement insertPlayer = null;
