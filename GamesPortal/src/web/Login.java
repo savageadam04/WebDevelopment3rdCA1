@@ -16,17 +16,18 @@ public class Login extends HttpServlet {
 
         //  Get input from form
         String gamerTag = request.getParameter("gamerTag");
-        String password = request.getParameter("password");
+        String password1 = request.getParameter("password1");
 
         response.setContentType("text/html");
         PrintWriter out = response.getWriter();
 
+        /**
         //  Validate input
         if (gamerTag == null || password == null || gamerTag.trim().isEmpty() || password.trim().isEmpty()) {
             out.println("<p>All fields are required. <a href='index.html'>Go back</a></p>");
             return;
         }
-
+*/
         Connection connection = null;
         PreparedStatement stmt = null;
 
@@ -41,16 +42,37 @@ public class Login extends HttpServlet {
             stmt = connection.prepareStatement(
                     "SELECT credits FROM players WHERE gamer_tag = ? AND password1 = ?");
             stmt.setString(1, gamerTag);
-            stmt.setString(2, password);
+            stmt.setString(2, password1);
 
             ResultSet rs = stmt.executeQuery();
 
             if (rs.next()) {
                 int credits = rs.getInt("credits");
-                out.println("<h3>Login Successful!</h3>");
-                out.println("<p>Welcome, " + gamerTag + "!</p>");
-                out.println("<p>Your current credits: " + credits + "</p>");
-                out.println("<p><a href='addCredits.html'>Add Credits</a> | <a href='spendCredits.html'>Spend Credits</a></p>");
+                
+                out.println("<html><head><title>Manage Credits</title></head><body>");
+                out.println("<h2>Welcome, " + gamerTag + "!</h2>");
+                out.println("<p>Your current balance: <strong>" + credits + "</strong> credits</p>");
+                out.println("<hr/>");
+
+                // ADD CREDITS FORM
+                out.println("<h3>Add Credits</h3>");
+                out.println("<form method='get' action='addCredits'>");
+                out.println("<input type='hidden' name='gamerTag' value='" + gamerTag + "'/>");
+                out.println("<label>Amount to Add: <input type='number' name='amount' min='1' required/></label>");
+                out.println("<button type='submit'>Add</button>");
+                out.println("</form>");
+
+                // SPEND CREDITS FORM
+                out.println("<h3>Spend Credits</h3>");
+                out.println("<form method='get' action='spendCredits'>");
+                out.println("<input type='hidden' name='gamerTag' value='" + gamerTag + "'/>");
+                out.println("<label>Amount to Spend: <input type='number' name='amount' min='1' required/></label>");
+                out.println("<button type='submit'>Spend</button>");
+                out.println("</form>");
+
+                out.println("<hr/>");
+                out.println("<p><a href='index.html'>Logout</a></p>");
+                out.println("</body></html>");
             } else {
                 out.println("<p>Invalid gamer tag or password. <a href='index.html'>Try again</a></p>");
             }
@@ -68,3 +90,4 @@ public class Login extends HttpServlet {
             }
         }
     }
+}
