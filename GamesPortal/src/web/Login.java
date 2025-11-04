@@ -79,10 +79,8 @@ public class Login extends HttpServlet {
 			e.printStackTrace(out);
 		} finally {
 			try {
-				if (stmt != null)
-					stmt.close();
-				if (connection != null)
-					connection.close();
+				if (stmt != null) stmt.close();
+				if (connection != null)connection.close();
 			} catch (SQLException e) {
 				e.printStackTrace(out);
 			}
