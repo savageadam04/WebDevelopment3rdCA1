@@ -13,14 +13,14 @@ public class Login extends HttpServlet {
 
 	public void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
-		// Get input from form
+// Get input from form
 		String gamerTag = request.getParameter("gamerTag");
 		String password1 = request.getParameter("password1");
 
 		response.setContentType("text/html");
 		PrintWriter out = response.getWriter();
 
-		// Validate input
+// Validate input
 		if (gamerTag == null || password1 == null || gamerTag.trim().isEmpty() || password1.trim().isEmpty()) {
 			out.println("<p>All fields are required. <a href='index.html'>Go back</a></p>");
 			return;
@@ -30,12 +30,12 @@ public class Login extends HttpServlet {
 		PreparedStatement stmt = null;
 
 		try {
-			// Load JDBC driver and connect
+// Load JDBC driver and connect
 			Class.forName("com.mysql.cj.jdbc.Driver");
 			connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/Web_Development?serverTimezone=UTC",
 					"root", "root");
 
-			// Check credentials
+// Check credentials
 			stmt = connection.prepareStatement("SELECT credits FROM players WHERE gamer_tag = ? AND password1 = ?");
 			stmt.setString(1, gamerTag);
 			stmt.setString(2, password1);
@@ -50,7 +50,7 @@ public class Login extends HttpServlet {
 				out.println("<p>Your current balance: <strong>" + credits + "</strong> credits</p>");
 				out.println("<hr/>");
 
-				// ADD CREDITS FORM
+// ADD CREDITS FORM
 				out.println("<h3>Add Credits</h3>");
 				out.println("<form method='get' action='addCredits'>");
 				out.println("<input type='hidden' name='gamerTag' value='" + gamerTag + "'/>");
@@ -58,7 +58,7 @@ public class Login extends HttpServlet {
 				out.println("<button type='submit'>Add</button>");
 				out.println("</form>");
 
-				// SPEND CREDITS FORM
+// SPEND CREDITS FORM
 				out.println("<h3>Spend Credits</h3>");
 				out.println("<form method='get' action='spendCredits'>");
 				out.println("<input type='hidden' name='gamerTag' value='" + gamerTag + "'/>");
