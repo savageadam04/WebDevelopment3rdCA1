@@ -21,7 +21,7 @@ public class Registration extends HttpServlet {
 		String password1 = request.getParameter("password1");
 		String password2 = request.getParameter("password2");
 
-		// sends outputs back as HTML
+// sends outputs back as HTML
 		response.setContentType("text/html");
 		PrintWriter out = response.getWriter();
 
@@ -42,15 +42,17 @@ public class Registration extends HttpServlet {
 		Connection connection = null;
 		PreparedStatement insertPlayer = null;
 		try {
-			// Load JDBC driver and connect
+// Load JDBC driver and connect
 			Class.forName("com.mysql.cj.jdbc.Driver");
+// Establish connection to database
 			connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/Web_Development?serverTimezone=UTC",
 					"root", "root");
 
 // 4. 	Insert new player with 500 starting credits
 			insertPlayer = connection
 					.prepareStatement("INSERT INTO players (gamer_tag, password1, credits) VALUES (?, ? ,?)");
-
+// Use PreparedStatement to prevent SQL injection attacks
+			
 			insertPlayer.setString(1, gamerTag);
 			insertPlayer.setString(2, password1);
 			insertPlayer.setInt(3, 500);
@@ -72,10 +74,8 @@ public class Registration extends HttpServlet {
 			e.printStackTrace(out);
 		} finally {
 			try {
-				if (insertPlayer != null)
-					insertPlayer.close();
-				if (connection != null)
-					connection.close();
+				if (insertPlayer != null)insertPlayer.close();
+				if (connection != null) connection.close();
 			} catch (SQLException e) {
 				e.printStackTrace(out);
 			}
