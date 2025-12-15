@@ -42,7 +42,7 @@ public class AddCredits extends HttpServlet {
 			connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/Web_Development?serverTimezone=UTC",
 					"root", "root");
 
-			// Update credits
+// Update credits
 			stmt = connection.prepareStatement("UPDATE players SET credits = credits + ? WHERE gamer_tag = ?");
 			stmt.setInt(1, amount);
 			stmt.setString(2, gamerTag);
@@ -50,7 +50,7 @@ public class AddCredits extends HttpServlet {
 			int rows = stmt.executeUpdate();
 
 			if (rows > 0) {
-				// Retrieve new balance
+// Retrieve new balance
 				stmt = connection.prepareStatement("SELECT credits FROM players WHERE gamer_tag = ?");
 				stmt.setString(1, gamerTag);
 				ResultSet rs = stmt.executeQuery();
